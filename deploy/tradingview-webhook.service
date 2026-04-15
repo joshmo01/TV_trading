@@ -1,0 +1,15 @@
+[Unit]
+Description=TradingView Webhook Paper Trading Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ai-trading
+Environment=PATH=/home/ubuntu/ai-trading/.venv/bin
+ExecStart=/home/ubuntu/ai-trading/.venv/bin/uvicorn server.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
